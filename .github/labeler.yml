@@ -1,0 +1,26 @@
+docs:
+- changed-files:
+  - any-glob-to-any-file: ['docs/*', 'guides/*', '.claude/*']
+
+# Add 'feature' label to any PR where the head branch name starts with `feature` or has a `feature` section in the name
+feature:
+ - head-branch: ['^feature/']
+
+fix:
+ - head-branch: ['^fix/']
+   
+# Add 'release' label to any PR that is opened against the `main` branch
+release:
+ - base-branch: 'main'
+
+# Add 'release' label to any PR that is opened against the `main` branch
+pre_release:
+ - base-branch: 'stage'
+
+# Add 'source' label to any change to src files within the source dir EXCEPT for the docs sub-folder
+core:
+- all:
+  - changed-files:
+    - any-glob-to-any-file: 'src/**/*'
+    - all-globs-to-all-files: '!src/docs/*'
+  
